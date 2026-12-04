@@ -152,11 +152,9 @@ func ParseVolumeHandle(volumeHandle string) (*VolumeHandleComponents, error) {
 // GetCurvinePath calculates the curvine filesystem path from VolumeHandle components
 // Returns fs-path + pv-name (e.g., "/" + "pvc-abc" = "/pvc-abc")
 func GetCurvinePath(fsPath, pvName string) string {
-	// Ensure fs-path ends with / if it's not root
-	curvinePath := fsPath
-	if curvinePath != "/" && !strings.HasSuffix(curvinePath, "/") {
-		curvinePath += "/"
+	// Separate fs-path and pv-name with / unless fs-path already ends with one
+	if strings.HasSuffix(fsPath, "/") {
+		return fmt.Sprintf("%s%s", fsPath, pvName)
 	}
-	curvinePath += pvName
-	return curvinePath
+	return fmt.Sprintf("%s/%s", fsPath, pvName)
 }

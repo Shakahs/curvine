@@ -417,7 +417,7 @@ func isCurvineNotFound(output []byte, err error, curvinePath string) bool {
 	// path before looking for the marker so a path that itself contains
 	// "not found" cannot match an unrelated permission error.
 	path := strings.ToLower(curvinePath)
-	for _, line := range strings.Split(strings.ToLower(string(output)+"\n"+err.Error()), "\n") {
+	for _, line := range strings.Split(strings.ToLower(fmt.Sprintf("%s\n%v", output, err)), "\n") {
 		if !strings.Contains(line, path) {
 			continue
 		}

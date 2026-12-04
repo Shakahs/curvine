@@ -396,17 +396,15 @@ func (n *nodeService) NodePublishVolume(ctx context.Context, request *csi.NodePu
 	klog.Infof("RequestID: %s, Checking if sub-path exists: %s", requestID, hostSubPath)
 	if _, err := os.Stat(hostSubPath); os.IsNotExist(err) {
 		// Sub-path not found - Controller may have failed to create it, or FUSE hasn't synced yet
-		klog.Warningf("RequestID: %s, Sub-path %s not found in FUSE mount point. "+
-			"This may indicate Controller CreateVolume failed. "+
-			"Attempting to create through FUSE as fallback...", requestID, hostSubPath)
+		klog.Warningf("RequestID: %s, Sub-path %s not found in FUSE mount point. This may indicate Controller CreateVolume failed. Attempting to create through FUSE as fallback...",
+			requestID, hostSubPath)
 
 		// Try to create through FUSE (will create in remote storage)
 		if err := os.MkdirAll(hostSubPath, 0750); err != nil {
 			klog.Errorf("RequestID: %s, Failed to create sub-path %s through FUSE: %v",
 				requestID, hostSubPath, err)
 			return nil, status.Errorf(codes.Internal,
-				"Sub-path not found and failed to create through FUSE: %v. "+
-					"Please check if Controller CreateVolume succeeded.", err)
+				"Sub-path not found and failed to create through FUSE: %v. Please check if Controller CreateVolume succeeded.", err)
 		}
 		klog.Infof("RequestID: %s, Sub-path created through FUSE (fallback): %s", requestID, hostSubPath)
 	} else if err != nil {
@@ -636,7 +634,7 @@ func buildMountOptions(request *csi.NodePublishVolumeRequest, requestID string) 
 
 	// Format mount options as command line arguments
 	if len(mountFlags) > 0 {
-		return "-o " + strings.Join(mountFlags, ",")
+		return fmt.Sprintf("-o %s", strings.Join(mountFlags, ","))
 	}
 	return ""
 }

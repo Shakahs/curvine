@@ -188,5 +188,5 @@ func appendPassthroughArgs(args []string, passthrough map[string]string) []strin
 
 // passthroughCLIKey maps a volume parameter key to a curvine-fuse CLI flag name.
 func passthroughCLIKey(key string) string {
-	return "--" + key
+	return fmt.Sprintf("--%s", key)
 }

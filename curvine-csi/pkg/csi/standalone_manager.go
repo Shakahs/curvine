@@ -629,11 +629,7 @@ func (m *standaloneMountManagerImpl) buildStandalone(opts *StandaloneOptions, po
 								Command: []string{
 									"/bin/sh", "-c",
 									fmt.Sprintf(
-										"echo 'PreStop: starting graceful shutdown'; "+
-											"sleep %d; "+
-											"echo 'PreStop: unmounting FUSE at %s'; "+
-											"fusermount -u %s || umount -l %s || true; "+
-											"echo 'PreStop: unmount completed'",
+										"echo 'PreStop: starting graceful shutdown'; sleep %d; echo 'PreStop: unmounting FUSE at %s'; fusermount -u %s || umount -l %s || true; echo 'PreStop: unmount completed'",
 										StandalonePreStopSleepSeconds,
 										StandaloneMountPath,
 										StandaloneMountPath,
@@ -1042,7 +1038,7 @@ func (m *standaloneMountManagerImpl) releaseVolumeLocked(ctx context.Context, mo
 func (m *standaloneMountManagerImpl) RecoverState(ctx context.Context) error {
 	klog.Info("Recovering Standalone state from ConfigMap")
 
-	configMapName := StateConfigMapPrefix + m.nodeName
+	configMapName := fmt.Sprintf("%s%s", StateConfigMapPrefix, m.nodeName)
 	cm, err := m.client.CoreV1().ConfigMaps(m.namespace).Get(ctx, configMapName, metav1.GetOptions{})
 	if err != nil {
 		if errors.IsNotFound(err) {
@@ -1192,7 +1188,7 @@ func (m *standaloneMountManagerImpl) persistState(ctx context.Context, state *St
 		return fmt.Errorf("failed to marshal state: %w", err)
 	}
 
-	configMapName := StateConfigMapPrefix + m.nodeName
+	configMapName := fmt.Sprintf("%s%s", StateConfigMapPrefix, m.nodeName)
 	configMaps := m.client.CoreV1().ConfigMaps(m.namespace)
 	// Even identical ownership reassertions must advance resourceVersion: the
 	// API server can otherwise treat them as no-ops and let an older timed-out

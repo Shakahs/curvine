@@ -241,7 +241,7 @@ func getMountInfo(mountPath string) string {
 	mountpointOutput, err := mountpointCmd.CombinedOutput()
 	mountpointInfo := string(mountpointOutput)
 	if err != nil {
-		mountpointInfo += fmt.Sprintf(" (error: %v)", err)
+		mountpointInfo = fmt.Sprintf("%s (error: %v)", mountpointInfo, err)
 	}
 
 	// Get system mount info
@@ -301,7 +301,7 @@ func IsSubPath(root, target string) bool {
 	if root == "/" {
 		return strings.HasPrefix(target, "/")
 	}
-	return target == root || strings.HasPrefix(target, root+"/")
+	return target == root || strings.HasPrefix(target, fmt.Sprintf("%s/", root))
 }
 
 // CurvineSubPath returns target relative to root after verifying containment.

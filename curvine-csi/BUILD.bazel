@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "curvine_csi_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/curvineio/curvine-csi",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//vendor/curvine/curvine-csi/pkg/csi",
+        "@io_k8s_klog//:klog",
+    ],
+)
+
+# The CSI driver the curvine-csi chart runs as /opt/curvine/csi.
+go_binary(
+    name = "csi",
+    embed = [":curvine_csi_lib"],
+    visibility = ["//visibility:public"],
+)
