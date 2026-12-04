@@ -1,0 +1,6 @@
+# The cluster configuration Curvine's distribution ships in conf/, which the
+# CSI driver passes to curvine-fuse as its base configuration.
+exports_files(
+    ["curvine-cluster.toml"],
+    visibility = ["//visibility:public"],
+)
