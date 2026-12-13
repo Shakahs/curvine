@@ -36,7 +36,7 @@ rust_library(
         "@imgcloud_crates__curvine-rpc-0.6.1-alpha//:curvine_rpc",
         "@imgcloud_crates__curvine-runtime-0.6.1-alpha//:curvine_runtime",
         "@imgcloud_crates__log-0.4.35//:log",
-        "@imgcloud_crates__serde-1.0.229//:serde",
+        "@imgcloud_crates__serde-1.0.230//:serde",
         "@imgcloud_crates__tokio-1.54.1//:tokio",
         "@imgcloud_crates__toml-0.8.23//:toml",
     ],
