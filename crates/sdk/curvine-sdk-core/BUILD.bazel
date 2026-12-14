@@ -54,6 +54,7 @@ rust_library(
     ),
     crate_features = [
         "default",
+        "opendal-s3",
         "rust-sdk",
     ],
     crate_root = "src/lib.rs",
